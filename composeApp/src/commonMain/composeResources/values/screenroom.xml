@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screenroom_use_streaming_catalogs">Use Streaming Catalogs</string>
+    <string name="screenroom_use_yoru_repo">Use Yoru’s Repo</string>
+</resources>

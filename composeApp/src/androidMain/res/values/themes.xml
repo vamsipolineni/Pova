@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Pova" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="android:windowBackground">@color/nuvio_background</item>
+    </style>
+
+    <style name="Theme.Pova.Splash" parent="@style/Theme.Pova" />
+    <style name="Theme.Pova.Splash.ArcticBlue" parent="@style/Theme.Pova.Splash" />
+    <style name="Theme.Pova.Splash.Emerald" parent="@style/Theme.Pova.Splash" />
+    <style name="Theme.Pova.Splash.RoseGold" parent="@style/Theme.Pova.Splash" />
+    <style name="Theme.Pova.Splash.Copper" parent="@style/Theme.Pova.Splash" />
+    <style name="Theme.Pova.Splash.Graphite" parent="@style/Theme.Pova.Splash" />
+</resources>
