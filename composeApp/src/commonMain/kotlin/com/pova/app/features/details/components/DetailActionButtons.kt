@@ -53,7 +53,7 @@ import pova.composeapp.generated.resources.hero_add_to_library
 import pova.composeapp.generated.resources.hero_mark_unwatched
 import pova.composeapp.generated.resources.hero_mark_watched
 import pova.composeapp.generated.resources.hero_remove_from_library
-import pova.composeapp.generated.resources.playback_unavailable
+import pova.composeapp.generated.resources.playback_source_required
 import pova.composeapp.generated.resources.random_episode_title
 import pova.composeapp.generated.resources.shuffle_stop
 import org.jetbrains.compose.resources.stringResource
@@ -267,7 +267,7 @@ fun DetailActions(
         )
     }
     DetailActionButtons(
-        playLabel = if (playEnabled) playLabel else stringResource(Res.string.playback_unavailable),
+        playLabel = if (playEnabled) playLabel else stringResource(Res.string.playback_source_required),
         playEnabled = playEnabled,
         pinnedAction = shuffleAction?.takeIf { shuffleEnabled },
         secondaryActions = buildList {

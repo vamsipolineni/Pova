@@ -1,6 +1,8 @@
 package com.pova.app.core.network
 
 import androidx.compose.runtime.Composable
+import com.pova.app.core.auth.AuthRepository
+import com.pova.app.core.auth.AuthState
 import com.pova.app.features.addons.httpRequestRaw
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -10,6 +12,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import pova.composeapp.generated.resources.Res
@@ -75,6 +80,13 @@ object NetworkStatusRepository {
     fun ensureStarted() {
         if (started) return
         started = true
+        scope.launch {
+            AuthRepository.state
+                .map { it.usesAccountServer() }
+                .distinctUntilChanged()
+                .drop(1)
+                .collect { requestRefresh(force = true) }
+        }
         requestRefresh(force = true)
     }
 
@@ -88,7 +100,10 @@ object NetworkStatusRepository {
     }
 
     fun requestRefresh(force: Boolean = false, confirmFailures: Boolean = false) {
-        if (!started) started = true
+        if (!started) {
+            ensureStarted()
+            return
+        }
         if (probeInFlight) {
             if (force) {
                 pendingProbeAfterCurrent = true
@@ -135,6 +150,9 @@ object NetworkStatusRepository {
         if (!internetReachable) {
             return NetworkCondition.NoInternet
         }
+        if (!AuthRepository.state.value.usesAccountServer()) {
+            return NetworkCondition.Online
+        }
 
         val supabaseReachable = SupabaseEndpointConfig.restEndpointUrls().any { url ->
             probeReachable(
@@ -172,4 +190,7 @@ object NetworkStatusRepository {
 
     private fun NetworkCondition.isOfflineLike(): Boolean =
         this == NetworkCondition.NoInternet || this == NetworkCondition.ServersUnreachable
+
+    private fun AuthState.usesAccountServer(): Boolean =
+        this is AuthState.Authenticated && !isAnonymous
 }

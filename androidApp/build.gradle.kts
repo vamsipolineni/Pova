@@ -49,6 +49,11 @@ val requestedTaskNames = gradle.startParameter.taskNames.map { it.substringAfter
 val buildsReleaseApks = requestedTaskNames.any {
     it.startsWith("assemble", ignoreCase = true) && it.endsWith("Release", ignoreCase = true)
 }
+val releaseAbis = listOf("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+val requestedReleaseAbi = providers.gradleProperty("pova.release.abi").orNull
+require(requestedReleaseAbi == null || requestedReleaseAbi in releaseAbis) {
+    "Unsupported Pova release ABI: $requestedReleaseAbi"
+}
 
 android {
     namespace = "com.pova.android"
@@ -117,7 +122,7 @@ android {
         abi {
             isEnable = buildsReleaseApks
             reset()
-            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            include(*(requestedReleaseAbi?.let { listOf(it) } ?: releaseAbis).toTypedArray())
             isUniversalApk = false
         }
     }
@@ -133,7 +138,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "../composeApp/proguard-rules.pro",
             )
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = releaseKeystore?.let { signingConfigs.getByName("release") }
             ndk {
                 debugSymbolLevel = "FULL"
             }
