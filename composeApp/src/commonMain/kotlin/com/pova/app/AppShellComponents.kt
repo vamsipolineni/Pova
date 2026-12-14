@@ -1,6 +1,5 @@
 package com.pova.app
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,6 +20,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pova.app.core.ui.DisintegrationRequest
 import com.pova.app.core.ui.PovaLoadingIndicator
 import com.pova.app.core.ui.PovaTokens
@@ -37,6 +37,7 @@ import com.pova.app.features.library.LibrarySection
 import com.pova.app.features.library.LibrarySortOption
 import com.pova.app.features.search.SearchScreen
 import com.pova.app.features.settings.AppBrandWordmark
+import com.pova.app.features.settings.AppIconRepository
 import com.pova.app.features.settings.SettingsScreen
 import com.pova.app.features.watchprogress.ContinueWatchingItem
 import com.pova.app.navigation.AppRoute
@@ -44,8 +45,6 @@ import com.pova.app.navigation.PovaNavigator
 import kotlinx.coroutines.flow.Flow
 import pova.composeapp.generated.resources.Res
 import pova.composeapp.generated.resources.app_brand_name
-import pova.composeapp.generated.resources.pova_launch_art
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -237,15 +236,19 @@ internal fun AppLoadingContent(
 internal fun AppLaunchOverlay(
     modifier: Modifier = Modifier,
 ) {
+    val iconState by remember {
+        AppIconRepository.ensureLoaded()
+        AppIconRepository.state
+    }.collectAsStateWithLifecycle()
     Box(
-        modifier = modifier.zIndex(PovaTokens.Z.dialog).background(Color(0xFF191934)),
+        modifier = modifier.zIndex(PovaTokens.Z.dialog).background(Color.Black),
         contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Image(
-                painter = painterResource(Res.drawable.pova_launch_art),
+            AppBrandWordmark(
+                icon = iconState.selected,
                 contentDescription = stringResource(Res.string.app_brand_name),
-                modifier = Modifier.fillMaxWidth(0.86f).height(176.dp),
+                modifier = Modifier.fillMaxWidth(0.43f).height(88.dp),
             )
             Spacer(modifier = Modifier.height(18.dp))
             PovaLoadingIndicator()

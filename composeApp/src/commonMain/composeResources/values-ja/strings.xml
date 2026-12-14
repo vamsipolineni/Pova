@@ -586,7 +586,7 @@
     <string name="settings_licenses_attributions_haze_body">背景のぼかし効果に使用。作者：Chris Banes。</string>
     <string name="settings_licenses_attributions_haze_license">Apache License, Version 2.0のもとでライセンスされています。</string>
     <string name="settings_licenses_attributions_nuvio_title">Nuvio Mobile</string>
-    <string name="settings_licenses_attributions_nuvio_body">Pova is an independent fork of NuvioMobile. The original project and GPL-3.0 license are available on GitHub.</string>
+    <string name="settings_licenses_attributions_nuvio_body">PoVa is an independent fork of NuvioMobile. The original project and GPL-3.0 license are available on GitHub.</string>
     <string name="settings_licenses_attributions_nuvio_license">GNU General Public License v3.0のもとでライセンスされています。</string>
     <string name="settings_licenses_attributions_tmdb_title">The Movie Database (TMDB)</string>
     <string name="settings_licenses_attributions_tmdb_body">NuvioはTMDB APIを使用して、映画・TV番組のメタデータ、アートワーク、予告編、キャスト、制作詳細、コレクション、おすすめ作品を取得しています。本製品はTMDB APIを使用していますが、TMDBの公式承認・認定を受けたものではありません。</string>
@@ -1772,7 +1772,7 @@
     <string name="addon_already_installed">そのアドオンはすでにインストールされています。</string>
     <string name="addon_invalid_url">有効なアドオンURLを入力してください</string>
     <string name="addon_load_manifest_failed">マニフェストを読み込めませんでした</string>
-    <string name="app_brand_name">Pova</string>
+    <string name="app_brand_name">PoVa</string>
     <string name="auth_account_deletion_failed">アカウントの削除に失敗しました</string>
     <string name="auth_sign_in_failed">サインインに失敗しました</string>
     <string name="auth_sign_out_failed">サインアウトに失敗しました</string>

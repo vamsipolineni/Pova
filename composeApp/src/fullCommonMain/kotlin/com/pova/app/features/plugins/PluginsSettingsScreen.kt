@@ -19,7 +19,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -77,11 +76,7 @@ import pova.composeapp.generated.resources.plugins_section_providers
 import pova.composeapp.generated.resources.plugins_test_error_title
 import pova.composeapp.generated.resources.plugins_test_failed
 import pova.composeapp.generated.resources.plugins_test_results_count
-import pova.composeapp.generated.resources.screenroom_use_yoru_repo
 import org.jetbrains.compose.resources.stringResource
-
-private const val YORU_REPOSITORY_MANIFEST =
-    "https://raw.githubusercontent.com/yoruix/nuvio-providers/refs/heads/main/manifest.json"
 
 @Composable
 fun PluginsSettingsPageContent(
@@ -211,15 +206,6 @@ fun PluginsSettingsPageContent(
                 },
                 placeholder = stringResource(Res.string.plugins_input_manifest_placeholder),
             )
-            TextButton(
-                enabled = !isAdding,
-                onClick = {
-                    repositoryUrl = YORU_REPOSITORY_MANIFEST
-                    message = null
-                },
-            ) {
-                Text(stringResource(Res.string.screenroom_use_yoru_repo))
-            }
             Spacer(modifier = Modifier.height(16.dp))
             PovaPrimaryButton(
                 text = if (isAdding) {
