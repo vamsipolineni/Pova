@@ -487,7 +487,7 @@ fun PluginsSettingsPageContent(
                                         overflow = TextOverflow.Ellipsis,
                                     )
                                     Text(
-                                        text = result.url,
+                                        text = if (result.url == "about:error") result.name else result.url,
                                         style = MaterialTheme.typography.bodyMedium,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         maxLines = 2,

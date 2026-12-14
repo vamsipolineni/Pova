@@ -232,11 +232,18 @@ object HomeRepository {
 
         val catalogHeroItems = if (snapshot.heroEnabled) {
             val heroRandom = Random((requestKey?.hashCode() ?: 0).absoluteValue + 1)
-            currentDefinitions
-                .filter { definition -> preferences[definition.key]?.heroSourceEnabled != false }
-                .mapNotNull { definition -> cachedSections[definition.cacheKey] }
-                .map { section -> section.withPosterOverlay().withReleaseFilter() }
-                .flatMap { section -> section.items }
+            val selectedDefinitions = currentDefinitions.filter {
+                preferences[it.key]?.heroSourceEnabled != false
+            }
+            val heroSections = if (selectedDefinitions.isEmpty()) {
+                sections.take(HomeCatalogSettingsRepository.HERO_SOURCE_SELECTION_LIMIT)
+            } else {
+                selectedDefinitions
+                    .mapNotNull { cachedSections[it.cacheKey] }
+                    .map { it.withPosterOverlay().withReleaseFilter() }
+            }
+            heroSections
+                .flatMap { it.items }
                 .distinctBy { item -> "${item.type}:${item.id}" }
                 .shuffled(heroRandom)
                 .take(HOME_HERO_ITEM_LIMIT)

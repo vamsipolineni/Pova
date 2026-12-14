@@ -61,6 +61,7 @@ internal fun PlayerStreamList(
     }.collectAsStateWithLifecycle()
     val streams = streamsUiState.allStreams
     val visibleGroups = streamsUiState.filteredGroups
+    val visibleError = visibleGroups.firstNotNullOfOrNull { it.error?.takeUnless(String::isBlank) }
     val listState = rememberLazyListState()
     var userScrolledList by remember { mutableStateOf(false) }
     var scrolledToCurrent by remember { mutableStateOf(false) }
@@ -79,7 +80,7 @@ internal fun PlayerStreamList(
     }
 
     when {
-        streams.isEmpty() && streamsUiState.isAnyLoading -> {
+        streams.isEmpty() && streamsUiState.isAnyLoading && visibleError == null -> {
             Column(
                 modifier = modifier.padding(contentPadding),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -91,7 +92,7 @@ internal fun PlayerStreamList(
         }
 
         streams.isEmpty() -> {
-            val error = visibleGroups.firstOrNull { it.error != null }?.error
+            val error = visibleError
             Box(
                 modifier = Modifier
                     .fillMaxWidth()

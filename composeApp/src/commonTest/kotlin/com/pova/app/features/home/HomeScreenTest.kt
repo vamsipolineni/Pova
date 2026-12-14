@@ -65,7 +65,6 @@ class HomeScreenTest {
                 heroEnabled = true,
                 hasHeroItems = false,
                 isResolvingHeroSources = false,
-                hasRenderableHomeRows = false,
             ),
         )
         assertTrue(
@@ -73,7 +72,6 @@ class HomeScreenTest {
                 heroEnabled = true,
                 hasHeroItems = false,
                 isResolvingHeroSources = true,
-                hasRenderableHomeRows = false,
             ),
         )
     }

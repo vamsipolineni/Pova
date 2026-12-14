@@ -938,7 +938,6 @@ fun HomeScreen(
         heroEnabled = homeSettingsUiState.heroEnabled,
         hasHeroItems = homeUiState.heroItems.isNotEmpty(),
         isResolvingHeroSources = isResolvingHeroSources,
-        hasRenderableHomeRows = hasRenderableHomeRows,
     )
     MaintainHomeScrollPosition(
         listState = homeListState,

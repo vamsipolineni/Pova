@@ -53,7 +53,7 @@ import pova.composeapp.generated.resources.settings_homescreen_empty_title
 import pova.composeapp.generated.resources.settings_homescreen_keep_home_focused
 import pova.composeapp.generated.resources.settings_homescreen_limit_reached
 import pova.composeapp.generated.resources.settings_homescreen_load_failed_title
-import pova.composeapp.generated.resources.settings_homescreen_no_sources_selected
+import pova.composeapp.generated.resources.settings_homescreen_automatic_hero_sources
 import pova.composeapp.generated.resources.settings_homescreen_pin_to_move_toast
 import pova.composeapp.generated.resources.settings_homescreen_section_catalogs
 import pova.composeapp.generated.resources.settings_homescreen_section_catalogs_collections
@@ -205,7 +205,7 @@ private fun HeroSourcesDropdown(
     expanded: Boolean,
     onExpandedChange: (Boolean) -> Unit,
 ) {
-    val noSourcesSelected = stringResource(Res.string.settings_homescreen_no_sources_selected)
+    val automaticHeroSources = stringResource(Res.string.settings_homescreen_automatic_hero_sources)
     SettingsGroup(isTablet = isTablet) {
         Row(
             modifier = Modifier
@@ -231,7 +231,7 @@ private fun HeroSourcesDropdown(
                 Text(
                     text = items.filter { it.heroSourceEnabled }
                         .joinToString(separator = ", ") { it.displayTitle }
-                        .ifBlank { noSourcesSelected },
+                        .ifBlank { automaticHeroSources },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )

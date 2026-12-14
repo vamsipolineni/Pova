@@ -70,7 +70,7 @@ internal fun ProviderFilterRow(
         )
     },
 ) {
-    val addonGroups = groups.filter { it.streams.isNotEmpty() || it.isLoading }
+    val addonGroups = groups.filter { it.streams.isNotEmpty() || it.isLoading || !it.error.isNullOrBlank() }
     LaunchedEffect(addonGroups, selectedFilter) {
         if (selectedFilter != null && addonGroups.none { it.addonId == selectedFilter }) {
             onFilterSelected(null)

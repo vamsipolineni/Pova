@@ -261,7 +261,7 @@ object AvatarRepository {
 
     private fun publishCatalog() {
         _avatars.value = availableAvatarCatalog(
-            standardCatalog = standardCatalog,
+            standardCatalog = (standardCatalog + povaAvatarCatalog).distinctBy { it.id },
             memberCatalog = memberCatalog,
             hasMemberAccess = hasMemberAccess,
         )
