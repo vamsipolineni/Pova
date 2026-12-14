@@ -26,7 +26,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -59,9 +58,6 @@ import com.pova.app.core.ui.PovaSurfaceCard
 import kotlinx.coroutines.launch
 import pova.composeapp.generated.resources.*
 import org.jetbrains.compose.resources.stringResource
-
-private const val STREAMING_CATALOGS_MANIFEST =
-    "https://7a82163c306e-stremio-netflix-catalog-addon.baby-beamup.club/manifest.json"
 
 @Composable
 fun AddonsScreen(
@@ -329,11 +325,6 @@ private fun AddAddonCard(
                 },
             ),
         )
-        if (!usePersonalMediaCopy) {
-            TextButton(onClick = { onAddonUrlChange(STREAMING_CATALOGS_MANIFEST) }) {
-                Text(stringResource(Res.string.screenroom_use_streaming_catalogs))
-            }
-        }
         Spacer(modifier = Modifier.height(18.dp))
         PovaPrimaryButton(
             text = stringResource(
