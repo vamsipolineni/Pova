@@ -287,7 +287,8 @@ object ProfileRepository {
         pushProfiles(allPayloads)
     }
 
-    suspend fun deleteProfile(profileIndex: Int) {
+    suspend fun deleteProfile(profileIndex: Int): Boolean {
+        if (profileIndex <= 1) return false
         if (AuthRepository.state.value.isAnonymous) {
             val remaining = _state.value.profiles.filter { it.profileIndex != profileIndex }
             ProfilePinCacheStorage.removePayload(profileIndex)
@@ -300,7 +301,7 @@ object ProfileRepository {
                 activeProfileIndex = _state.value.activeProfile!!.profileIndex
             }
             persist()
-            return
+            return true
         }
         try {
             val params = buildJsonObject {
@@ -310,9 +311,13 @@ object ProfileRepository {
             SupabaseProvider.client.postgrest.rpc("sync_delete_profile_data", params)
             ServerRepository.removeProfile(profileIndex)
             pullProfiles()
+            return _state.value.profiles.none { it.profileIndex == profileIndex }
         } catch (e: Throwable) {
-            if (AuthRepository.signOutIfSessionInvalid(e, "Profile delete")) return
-            log.e(e) { "Failed to delete profile $profileIndex" }
+            if (e is kotlinx.coroutines.CancellationException) throw e
+            if (!AuthRepository.signOutIfSessionInvalid(e, "Profile delete")) {
+                log.e(e) { "Failed to delete profile $profileIndex" }
+            }
+            return false
         }
     }
 

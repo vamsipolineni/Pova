@@ -16,7 +16,8 @@ internal enum class AppIconOption(
         key = "emerald",
         platformName = "AppIconEmerald",
     ),
-    ROSE_GOLD(
+    VIOLET(
+        // Keep the existing storage and platform identifiers for upgrades.
         key = "rose_gold",
         platformName = "AppIconRoseGold",
     ),

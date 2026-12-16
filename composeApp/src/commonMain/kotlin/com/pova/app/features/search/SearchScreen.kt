@@ -129,6 +129,10 @@ fun SearchScreen(
     val watchedUiState by WatchedRepository.uiState.collectAsStateWithLifecycle()
     val fullyWatchedSeriesKeys by WatchedRepository.fullyWatchedSeriesKeys.collectAsStateWithLifecycle()
     val networkStatusUiState by NetworkStatusRepository.uiState.collectAsStateWithLifecycle()
+    val isOffline = networkStatusUiState.condition == NetworkCondition.NoInternet
+    ScreenActivityEffect { active ->
+        if (active) NetworkStatusRepository.requestRefresh()
+    }
     var query by rememberSaveable { mutableStateOf("") }
     var lastRequestedQuery by rememberSaveable { mutableStateOf<String?>(null) }
     var observedOfflineState by remember { mutableStateOf(false) }
@@ -294,6 +298,16 @@ fun SearchScreen(
             }
         }
 
+        if (isOffline) {
+            item(key = "search_offline") {
+                PovaNetworkOfflineCard(
+                    condition = NetworkCondition.NoInternet,
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    onRetry = { NetworkStatusRepository.requestRefresh(force = true) },
+                )
+            }
+        }
+
         if (query.isBlank()) {
             if (isSearchFocused && recentSearches.isNotEmpty()) {
                 item(key = "recent_searches") {
@@ -332,6 +346,8 @@ fun SearchScreen(
                 val normalizedQuery = query.trim()
                 val isWaitingForSearch = normalizedQuery.isNotBlank() && lastRequestedQuery != normalizedQuery
                 when {
+                    isOffline && uiState.sections.isEmpty() -> Unit
+
                     isWaitingForSearch -> {
                         items(2) {
                             HomeSkeletonRow(

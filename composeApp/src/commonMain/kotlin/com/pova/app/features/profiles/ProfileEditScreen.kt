@@ -80,6 +80,8 @@ fun ProfileEditScreen(
     var usesPrimaryAddons by rememberSaveable { mutableStateOf(currentProfile?.usesPrimaryAddons ?: false) }
     var isSaving by remember { mutableStateOf(false) }
     var showDeleteConfirm by remember { mutableStateOf(false) }
+    var isDeleting by remember { mutableStateOf(false) }
+    var deleteFailed by remember { mutableStateOf(false) }
     var showPinSetup by remember { mutableStateOf(false) }
     var showPinClear by remember { mutableStateOf(false) }
     val memberAccess by remember {
@@ -96,16 +98,18 @@ fun ProfileEditScreen(
     LaunchedEffect(canChooseBackground) {
         if (canChooseBackground) ProfileBackgroundRepository.preloadLandscapeImages()
     }
-    LaunchedEffect(isNew, avatars, selectedAvatarId, avatarUrl) {
-        if (isNew && avatarUrl.isBlank() && selectedAvatarId == null && avatars.isNotEmpty()) {
-            selectedAvatarId = avatars.first().id
+    LaunchedEffect(isNew, selectedAvatarId, avatarUrl) {
+        if (isNew && avatarUrl.isBlank() && selectedAvatarId == null) {
+            selectedAvatarId = selectablePovaAvatars.first().id
         }
     }
 
     val customAvatarUrl = remember(avatarUrl) { normalizedAvatarUrl(avatarUrl) }
     val avatarUrlIsInvalid = avatarUrl.isNotBlank() && customAvatarUrl == null
     val selectedAvatarItem = remember(selectedAvatarId, avatars) {
-        selectedAvatarId?.let { id -> avatars.find { it.id == id } }
+        selectedAvatarId?.let { id ->
+            selectablePovaAvatars.find { it.id == id } ?: avatars.find { it.id == id }
+        }
     }
     val visibleAvatarItem = if (customAvatarUrl == null) selectedAvatarItem else null
     val previewAccent = remember(visibleAvatarItem, fallbackColorHex) {
@@ -213,17 +217,13 @@ fun ProfileEditScreen(
                     )
                     Text(
                         text = selectedAvatarItem?.displayName
-                            ?: if (avatars.isEmpty()) {
-                                stringResource(Res.string.profile_loading_avatars)
-                            } else {
-                                stringResource(Res.string.profile_select_avatar)
-                            },
+                            ?: stringResource(Res.string.profile_select_avatar),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
 
                     AvatarPicker(
-                        avatars = avatars,
+                        avatars = selectablePovaAvatars,
                         selectedAvatarId = selectedAvatarId.takeIf { customAvatarUrl == null },
                         onAvatarSelected = { avatar ->
                             avatarUrl = ""
@@ -278,7 +278,7 @@ fun ProfileEditScreen(
                 } else {
                     stringResource(Res.string.collections_editor_save_changes)
                 },
-                enabled = name.isNotBlank() && !avatarUrlIsInvalid && !isSaving,
+                enabled = name.isNotBlank() && !avatarUrlIsInvalid && !isSaving && !isDeleting,
                 onClick = {
                     isSaving = true
                     scope.launch {
@@ -315,6 +315,7 @@ fun ProfileEditScreen(
                 Spacer(modifier = Modifier.height(8.dp))
                 Button(
                     onClick = { showDeleteConfirm = true },
+                    enabled = !isSaving && !isDeleting,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(52.dp),
@@ -328,6 +329,12 @@ fun ProfileEditScreen(
                         text = stringResource(Res.string.profile_delete_title),
                         style = MaterialTheme.typography.titleMedium,
                         textAlign = TextAlign.Center,
+                    )
+                }
+                if (deleteFailed) {
+                    Text(
+                        text = stringResource(Res.string.profile_delete_failed),
+                        color = MaterialTheme.colorScheme.error,
                     )
                 }
             }
@@ -346,9 +353,12 @@ fun ProfileEditScreen(
         dismissText = stringResource(Res.string.action_cancel),
         onConfirm = {
             showDeleteConfirm = false
+            deleteFailed = false
+            isDeleting = true
             scope.launch {
-                currentProfile?.let { ProfileRepository.deleteProfile(it.profileIndex) }
-                onBack()
+                val deleted = currentProfile?.let { ProfileRepository.deleteProfile(it.profileIndex) } == true
+                isDeleting = false
+                if (deleted) onBack() else deleteFailed = true
             }
         },
         onDismiss = { showDeleteConfirm = false },

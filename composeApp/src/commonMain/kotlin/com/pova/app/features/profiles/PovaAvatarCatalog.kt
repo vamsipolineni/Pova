@@ -1,7 +1,50 @@
 package com.pova.app.features.profiles
 
-// Artwork credits and terms: https://www.dicebear.com/licenses/
+import pova.composeapp.generated.resources.Res
+
+internal val selectablePovaAvatars = listOf(
+    bundledAvatar("virat-kohli", "Virat Kohli", "sports", 71),
+    bundledAvatar("michael-jordan", "Michael Jordan", "sports", 72),
+    bundledAvatar("kobe-bryant", "Kobe Bryant", "sports", 73),
+    bundledAvatar("novak-djokovic", "Novak Djokovic", "sports", 74),
+    bundledAvatar("roman-reigns", "Roman Reigns", "sports", 75),
+    bundledAvatar("luffy-gear-5", "Luffy (Gear 5)", "anime", 91),
+    bundledAvatar("zoro", "Zoro", "anime", 92),
+    bundledAvatar("tanjiro", "Tanjiro", "anime", 93),
+    bundledAvatar("nezuko", "Nezuko", "anime", 94),
+    bundledAvatar("yoriichi", "Yoriichi", "anime", 95),
+    bundledAvatar("light-yagami", "Light Yagami", "anime", 96),
+    bundledAvatar("gojo", "Gojo", "anime", 97),
+    bundledAvatar("sukuna", "Sukuna", "anime", 98),
+    bundledAvatar("saitama", "Saitama", "anime", 99),
+    bundledAvatar("nami", "Nami", "anime", 100),
+    bundledAvatar("boa-hancock", "Boa Hancock", "anime", 101),
+    bundledAvatar("yor-forger", "Yor Forger", "anime", 102),
+    bundledAvatar("mikasa-ackerman", "Mikasa Ackerman", "anime", 103),
+    bundledAvatar("rukia-kuchiki", "Rukia Kuchiki", "anime", 104),
+    bundledAvatar("ichigo-kurosaki", "Ichigo Kurosaki", "anime", 105),
+    bundledAvatar("eren-yeager-long-hair", "Eren Yeager (Long Hair)", "anime", 106),
+    bundledAvatar("edward-elric", "Edward Elric", "anime", 107),
+    bundledAvatar("okarun-turbo-mode", "Okarun (Turbo Granny Mode)", "anime", 108),
+    bundledAvatar("denji-chainsaw-mode", "Denji (Chainsaw Man Form)", "anime", 109),
+    bundledAvatar("asta-devil-union", "Asta (Devil Union)", "anime", 110),
+    bundledAvatar("yuno", "Yuno", "anime", 111),
+    bundledAvatar("naruto-baryon-mode", "Naruto (Baryon Mode)", "anime", 112),
+    bundledAvatar("goku-ultra-instinct", "Goku (Ultra Instinct)", "anime", 113),
+    bundledAvatar("deku-one-for-all", "Deku (One For All Full Cowl)", "anime", 114),
+    bundledAvatar("thorfinn", "Thorfinn", "anime", 115),
+    bundledAvatar("l-lawliet", "L Lawliet", "anime", 116),
+    bundledAvatar("levi-ackerman", "Levi Ackerman", "anime", 117),
+    bundledAvatar("lelouch-lamperouge", "Lelouch Lamperouge", "anime", 118),
+    bundledAvatar("cinderella", "Cinderella", "fairy-tales", 119),
+)
+
 internal val povaAvatarCatalog = listOf(
+    bundledAvatar("serena-williams", "Serena Williams", "sports", 76),
+    bundledAvatar("black-widow", "Black Widow", "superheroes", 81),
+    bundledAvatar("red-power-ranger", "Red Power Ranger", "superheroes", 82),
+    bundledAvatar("blue-power-ranger", "Blue Power Ranger", "superheroes", 83),
+    bundledAvatar("black-power-ranger", "Black Power Ranger", "superheroes", 84),
     avatar("bears", "maple", "Maple Bear", "animals", 11),
     avatar("bears", "honey", "Honey Bear", "animals", 12),
     avatar("bears", "cedar", "Cedar Bear", "animals", 13),
@@ -32,8 +75,9 @@ internal val povaAvatarCatalog = listOf(
     avatar("bottts", "nova", "Nova", "robots", 63),
     avatar("bottts", "spark", "Spark", "robots", 64),
     avatar("bottts", "gyro", "Gyro", "robots", 65),
-)
+) + selectablePovaAvatars
 
+// Artwork credits and terms: https://www.dicebear.com/licenses/
 private fun avatar(style: String, seed: String, label: String, category: String, sortOrder: Int) =
     AvatarCatalogItem(
         id = "pova-avatar-$style-$seed",
@@ -41,4 +85,13 @@ private fun avatar(style: String, seed: String, label: String, category: String,
         storagePath = "https://api.dicebear.com/11.x/$style/png?size=128&seed=pova-$seed",
         category = category,
         sortOrder = sortOrder,
+    )
+
+private fun bundledAvatar(slug: String, label: String, category: String, sortOrder: Int) =
+    AvatarCatalogItem(
+        id = "pova-avatar-$slug",
+        displayName = label,
+        category = category,
+        sortOrder = sortOrder,
+        localImageUrl = Res.getUri("files/profile-avatars/$slug.png"),
     )

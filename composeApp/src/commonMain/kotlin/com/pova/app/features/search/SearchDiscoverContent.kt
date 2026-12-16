@@ -74,6 +74,8 @@ internal fun LazyListScope.discoverContent(
     }
 
     when {
+        networkCondition == NetworkCondition.NoInternet && state.items.isEmpty() -> Unit
+
         (state.isLoading || isSourceLoading) && state.items.isEmpty() -> {
             items(2) {
                 PosterGridSkeletonRow(

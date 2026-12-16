@@ -674,6 +674,7 @@
     <string name="settings_appearance_amoled_description">Use pure black backgrounds for OLED screens.</string>
     <string name="settings_appearance_app_icon">App Icon</string>
     <string name="settings_appearance_app_icon_arctic_blue">Arctic Blue</string>
+    <string name="settings_appearance_app_icon_violet">Violet</string>
     <string name="settings_appearance_app_icon_android_confirmation_message">Changing to %1$s will close PoVa. Tap OK to continue.</string>
     <string name="settings_appearance_app_icon_android_confirmation_title">Change App Icon?</string>
     <string name="settings_appearance_app_icon_change_failed">The icon could not be changed. Please try again.</string>
@@ -1679,6 +1680,7 @@
     <string name="profile_custom_avatar_url_placeholder">https://example.com/avatar.png</string>
     <string name="profile_delete_confirm_message">All data for &quot;%1$s&quot; will be permanently deleted.</string>
     <string name="profile_delete_title">Delete Profile</string>
+    <string name="profile_delete_failed">Couldn’t confirm profile deletion. Try again.</string>
     <string name="profile_edit_add_title">Add Profile</string>
     <string name="profile_edit_edit_title">Edit Profile</string>
     <string name="profile_enter_current_pin">Enter current PIN</string>

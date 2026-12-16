@@ -10,7 +10,7 @@ internal val AppIconOption.labelResource: StringResource
         AppIconOption.ORIGINAL -> Res.string.settings_appearance_app_icon_original
         AppIconOption.ARCTIC_BLUE -> Res.string.settings_appearance_app_icon_arctic_blue
         AppIconOption.EMERALD -> Res.string.settings_appearance_app_icon_emerald
-        AppIconOption.ROSE_GOLD -> Res.string.settings_appearance_app_icon_rose_gold
+        AppIconOption.VIOLET -> Res.string.settings_appearance_app_icon_violet
         AppIconOption.COPPER -> Res.string.settings_appearance_app_icon_copper
         AppIconOption.GRAPHITE -> Res.string.settings_appearance_app_icon_graphite
     }
@@ -20,7 +20,7 @@ internal val AppIconOption.previewResource: DrawableResource
         AppIconOption.ORIGINAL -> Res.drawable.app_icon_original
         AppIconOption.ARCTIC_BLUE -> Res.drawable.app_icon_arctic_blue
         AppIconOption.EMERALD -> Res.drawable.app_icon_emerald
-        AppIconOption.ROSE_GOLD -> Res.drawable.app_icon_rose_gold
+        AppIconOption.VIOLET -> Res.drawable.app_icon_rose_gold
         AppIconOption.COPPER -> Res.drawable.app_icon_copper
         AppIconOption.GRAPHITE -> Res.drawable.app_icon_graphite
     }
@@ -30,7 +30,7 @@ internal val AppIconOption.wordmarkResource: DrawableResource
         AppIconOption.ORIGINAL -> Res.drawable.app_logo_wordmark_original
         AppIconOption.ARCTIC_BLUE -> Res.drawable.app_logo_wordmark_arctic_blue
         AppIconOption.EMERALD -> Res.drawable.app_logo_wordmark_emerald
-        AppIconOption.ROSE_GOLD -> Res.drawable.app_logo_wordmark_rose_gold
+        AppIconOption.VIOLET -> Res.drawable.app_logo_wordmark_violet
         AppIconOption.COPPER -> Res.drawable.app_logo_wordmark_copper
         AppIconOption.GRAPHITE -> Res.drawable.app_logo_wordmark_graphite
     }
@@ -39,7 +39,7 @@ internal fun AppTheme.wordmarkResource(fallback: AppIconOption): DrawableResourc
     when (this) {
         AppTheme.GOLD -> Res.drawable.app_logo_wordmark_gold
         AppTheme.JADE -> AppIconOption.EMERALD.wordmarkResource
-        AppTheme.ROSE_GOLD -> AppIconOption.ROSE_GOLD.wordmarkResource
+        AppTheme.ROSE_GOLD -> Res.drawable.app_logo_wordmark_rose_gold
         AppTheme.ARCTIC_BLUE -> AppIconOption.ARCTIC_BLUE.wordmarkResource
         AppTheme.GRAPHITE -> AppIconOption.GRAPHITE.wordmarkResource
         else -> fallback.wordmarkResource

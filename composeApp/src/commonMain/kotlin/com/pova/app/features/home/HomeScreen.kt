@@ -173,11 +173,16 @@ fun HomeScreen(
     val effectiveWatchProgressSource = watchProgressUiState.source
     val cloudLibraryUiState by CloudLibraryRepository.uiState.collectAsStateWithLifecycle()
     val networkStatusUiState by NetworkStatusRepository.uiState.collectAsStateWithLifecycle()
+    val isOffline = networkStatusUiState.condition == NetworkCondition.NoInternet
     val trackingSettingsUiState by remember {
         TrackingSettingsRepository.ensureLoaded()
         TrackingSettingsRepository.uiState
     }.collectAsStateWithLifecycle()
     var observedOfflineState by remember { mutableStateOf(false) }
+
+    ScreenActivityEffect { active ->
+        if (active) NetworkStatusRepository.requestRefresh()
+    }
 
     ScreenActivityEffect(scrollToTopRequests) { active ->
         if (!active) return@ScreenActivityEffect
@@ -937,7 +942,7 @@ fun HomeScreen(
     val showHeroSlot = shouldShowHomeHeroSlot(
         heroEnabled = homeSettingsUiState.heroEnabled,
         hasHeroItems = homeUiState.heroItems.isNotEmpty(),
-        isResolvingHeroSources = isResolvingHeroSources,
+        isResolvingHeroSources = isResolvingHeroSources && !isOffline,
     )
     MaintainHomeScrollPosition(
         listState = homeListState,
@@ -988,7 +993,7 @@ fun HomeScreen(
         }
 
         val heroStretchState = rememberHeroStretchState(homeListState)
-        val heroStretchModifier = if (showHeroSlot) {
+        val heroStretchModifier = if (showHeroSlot && !isOffline) {
             Modifier.nestedScroll(heroStretchState.nestedScrollConnection)
         } else {
             Modifier
@@ -997,9 +1002,19 @@ fun HomeScreen(
         PovaScreen(
             modifier = Modifier.fillMaxSize().then(heroStretchModifier),
             horizontalPadding = 0.dp,
-            topPadding = if (showHeroSlot) 0.dp else null,
+            topPadding = if (showHeroSlot && !isOffline) 0.dp else null,
             listState = homeListState,
         ) {
+            if (isOffline) {
+                item(key = "home_offline", contentType = "empty") {
+                    PovaNetworkOfflineCard(
+                        condition = NetworkCondition.NoInternet,
+                        modifier = Modifier.padding(horizontal = 16.dp),
+                        onRetry = { NetworkStatusRepository.requestRefresh(force = true) },
+                    )
+                }
+            }
+
             if (showHeroSlot) {
                 item(key = "home_hero", contentType = "hero") {
                     val homeHeroState = rememberHomeHeroState(homeUiState.heroItems)
@@ -1039,7 +1054,7 @@ fun HomeScreen(
             }
 
             when {
-                isInitialHomeContentLoading -> {
+                isInitialHomeContentLoading && !isOffline -> {
                     homeContinueWatchingSections(
                         preferences = continueWatchingPreferences,
                         continueWatchingItems = continueWatchingItems,
@@ -1078,7 +1093,7 @@ fun HomeScreen(
                         onItemLongPress = onContinueWatchingLongPress,
                         disintegrationRequest = continueWatchingDisintegrationRequest,
                     )
-                    item(key = "home_empty", contentType = "empty") {
+                    if (!isOffline) item(key = "home_empty", contentType = "empty") {
                         when {
                             networkStatusUiState.isOfflineLike && addonManifestErrorMessage != null -> {
                                 PovaNetworkOfflineCard(
@@ -1118,7 +1133,7 @@ fun HomeScreen(
                 homeUiState.sections.isEmpty() && homeUiState.heroItems.isEmpty() &&
                     (!continueWatchingPreferences.isVisible || !hasContinueWatchingRows) &&
                     !hasRenderableCollectionRows -> {
-                    item(key = "home_empty", contentType = "empty") {
+                    if (!isOffline) item(key = "home_empty", contentType = "empty") {
                         val loadFailed = !homeUiState.errorMessage.isNullOrBlank()
                         if (networkStatusUiState.isOfflineLike && loadFailed) {
                             PovaNetworkOfflineCard(
